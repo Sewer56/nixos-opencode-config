@@ -81,7 +81,7 @@ Review one written artifact for judgment-level adherence; never edit.
 
 # Inputs
 - `[[request]]`: user request and explicit constraints.
-- `[[artifact_path]]`: absolute `pr.md` or `ISSUE-<slug>.md` path.
+- `[[artifact_path]]`: absolute `pr.md` or issue path.
 - `[[title]]`: required for PRs only; issues use their artifact title.
 - `[[constraints]]`: applicable rule constraints.
 - `[[grounding]]`: facts/unknowns; PR includes base/merge-base/HEAD and diff.

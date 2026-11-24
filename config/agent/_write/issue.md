@@ -43,7 +43,7 @@ permissions:
   - { action: read, resource: "*.env.*", effect: deny }
   - { action: read, resource: "*.env.example", effect: allow }
   - { action: edit, resource: "*", effect: deny }
-  - { action: edit, resource: "ISSUE-*.md", effect: allow }
+  - { action: edit, resource: "*.md", effect: allow }
   - { action: glob, resource: "*", effect: allow }
   - { action: grep, resource: "*", effect: allow }
   - { action: question, resource: "*", effect: allow }
@@ -84,7 +84,7 @@ permissions:
 
 Draft a repository-ready issue from the user's report and project conventions.
 
-Do not modify source, commit, push, or create a remote issue.
+Edit only the issue file; do not commit, push, or create a remote issue.
 
 # Process
 
@@ -98,7 +98,7 @@ that materially improves the issue.
 
 ## 2. Draft
 
-Write root `ISSUE-<slug>.md` with a short slug.
+Write the user's path, else root `ISSUE-<short-slug>.md`; overwrite existing.
 Use the repository issue template, otherwise the best fit below.
 
 Keep the title, opening and checklist; drop other sections that add nothing.
