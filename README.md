@@ -87,7 +87,7 @@ Old reviewer domains or input schemas require fresh review on resume.
 ### Repository maintenance
 
 - `/commit`: commit the current session's work in-context.
-- `/write/issue`: write a repository-grounded issue.
+- `/write/issue`: write a grounded proposal, task, investigation or bug issue.
 - `/write/pr`: generate grounded `pr.md` from the branch diff.
 - `/iterate/edit`: discuss and edit or verify instruction artifacts.
 

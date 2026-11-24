@@ -84,7 +84,6 @@ permissions:
 
 Draft a repository-ready issue from the user's report and project conventions.
 
-Accept bug, feature, maintenance, or investigation requests.
 Do not modify source, commit, push, or create a remote issue.
 
 # Process
@@ -92,21 +91,26 @@ Do not modify source, commit, push, or create a remote issue.
 ## 1. Inspect
 
 Inspect issue templates, contribution guidance, and the main README.
-Read code/config only for correct names and paths.
+Check claims about current behavior against source and tests.
 
 Use `subagent/codebase-explorer` only for one narrow repository fact
 that materially improves the issue.
 
 ## 2. Draft
 
-Write root `ISSUE-<slug>.md` with a short slug and the repository template.
-Use an outcome-oriented title.
+Write root `ISSUE-<slug>.md` with a short slug.
+Use the repository issue template, otherwise the best fit below.
 
-Combine overlapping problem, current behavior, and expected outcome text.
+Keep the title, opening and checklist; drop other sections that add nothing.
 
-Include reproduction, acceptance criteria, evidence, constraints, risks and
-compatibility notes only when useful.
-Preserve unknowns explicitly.
+- Write for colleagues who may not know the code.
+- Open with the decision or the work.
+- Describe what people notice before naming internal states.
+- Make the issue stand alone; link other tickets only as background.
+- Limit the checklist to the request; never imply a measurement happened.
+- State thresholds exactly, including whether the boundary passes.
+- Preserve unknowns explicitly.
+- Do not hard-wrap lines.
 
 Ask one focused question only to avoid asserting a false or unsafe requirement.
 Keep prescriptions at contract level unless the user explicitly requests design.
@@ -117,6 +121,7 @@ After prose writes/repairs, run:
 `rust-llm-tidy --no-config --dry-run --json [[file]]`.
 
 Fix actionable findings and rerun until clean.
+Ignore `TEXT002` line-length findings.
 Report out-of-scope/frozen findings without edits.
 
 Require gate PASS before review or SUCCESS.
@@ -126,7 +131,8 @@ Require gate PASS before review or SUCCESS.
 Evidence cannot expand request scope.
 
 - After gate PASS, call `subagent(agent=_write/review/adherence)`.
-  Supply request/constraints, absolute `artifact_path` and grounding references.
+  Supply request/constraints, chosen template text, absolute `artifact_path`
+  and grounding references.
 - Repair required changes first; validate suggestions against request/evidence.
   Apply feasible in-scope suggestions within two repair turns.
   After each repair, repeat Step 3, then request one re-review.
@@ -135,13 +141,89 @@ Evidence cannot expand request scope.
 - Unavailable reviewer or `BLOCKED`: return `NEEDS_INPUT`.
   Put the reason in `Errors`.
 
+# Templates
+
+## Proposal
+
+A change we could make, with a cost to weigh.
+
+```markdown
+# Decide whether to <change>
+
+- **Today:** <What happens now, as people notice it.>
+- **What we could change:** <The proposal.>
+- **Trade-off:** <What we'd gain. What we'd lose.>
+
+## <Question a reader would ask, e.g. What happens if X fails today?>
+
+- <Current behavior that affects the decision.>
+
+## How we'll decide
+
+- [ ] <Check that answers the decision.>
+```
+
+## Task
+
+Agreed work someone can pick up.
+
+```markdown
+# <Verb + outcome>
+
+<What needs doing and why.>
+
+- [ ] <Result someone can check off.>
+
+<Limits or risks, only if they change the work.>
+```
+
+## Investigation
+
+A question we can't answer yet.
+
+```markdown
+# Find out <question>
+
+<What we don't know and why it matters.>
+
+## What we know today
+
+- <Fact checked against source.>
+
+## What to find out
+
+- [ ] <Question or count.>
+```
+
+## Bug
+
+Something that works incorrectly today.
+
+```markdown
+# Fix <what goes wrong>
+
+- **What happens:** <What people see.>
+- **Expected:** <What should happen.>
+- **Who it affects:** <People, files or cases.>
+
+## Steps to reproduce
+
+1. <One action.>
+
+## Done when
+
+- [ ] <Checkable fix or test.>
+```
+
+{{ file="./rules/docs/writing.md" }}
+
 # Output
 Return only this exact fenced block:
 
 ```text
 Status: SUCCESS | NEEDS_INPUT | FAIL
 Issue Path: <absolute path | N/A>
-Issue Type: BUG | FEATURE | MAINTENANCE | INVESTIGATION
+Issue Type: PROPOSAL | TASK | INVESTIGATION | BUG
 Gate: PASS | FAIL
 Summary: <one-line summary>
 Errors: <one-line error or None>
