@@ -176,7 +176,11 @@ Omit progress notes.
 Explain internals only for maintainer tasks or correct use.
 
 Skip private-helper rustdoc when names and code explain it.
-Comment only on non-obvious reasons or invariants needed for safe changes.
+Use short, plain comments for steps and non-obvious logic.
+Above code: one blank line before the comment block, none after.
+
+Keep comments verbatim with their code, correcting only stale details.
+Remove a comment only when none of it applies.
 
 ## Use human wording
 
