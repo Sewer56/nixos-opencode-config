@@ -120,10 +120,11 @@
     "rust-llm-tidy": {
       "flake": false,
       "locked": {
-        "lastModified": 1790802193,
-        "narHash": "sha256-2nYkINTXsMNDjrUPLfKyMiLZRTk8RPG1RCMMiMPI7Kk=",
-        "rev": "183a0985c3134cc264054587d114cbafd57592a2",
-        "revCount": 546,
+        "lastModified": 1796149303,
+        "narHash": "sha256-ulposQGAEWi8/jINYSPj7d/izlOu6A7m2oHxi41dkQ0=",
+        "ref": "refs/heads/main",
+        "rev": "fc4ad4dc29671c4e583467287bd6894f550a0893",
+        "revCount": 557,
         "type": "git",
         "url": "file:///home/sewer/nixos/users/sewer/home-manager/programs/opencode/tools/rust-llm-tidy"
       },
