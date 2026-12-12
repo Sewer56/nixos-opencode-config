@@ -12,7 +12,7 @@
   },
   "work": {
     "EASY": {"model":"sewer-axonhub-work/gpt-6.1-terra","variant":"low"},
-    "PLANNER": {"model":"sewer-axonhub-work/gpt-6.2-astra","variant":"high"},
+    "PLANNER": {"model":"sewer-axonhub-work/gpt-6.3-astra","variant":"high"},
     "CODER": {"model":"sewer-axonhub-work/gpt-6.2-sol","variant":"high"},
     "WRITER": {"model":"sewer-axonhub-work/gpt-6.1-terra","variant":"medium"},
     "STYLE-REVIEW": {"model":"sewer-axonhub-work/gpt-6.2-sol","variant":"high"},
