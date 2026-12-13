@@ -1,7 +1,7 @@
 ---
 mode: all
 description: CodeRabbit with bounded repair and one re-review
-model: sewer-axonhub/claude-opus-5-5 # CODER
+model: sewer-axonhub/glm-5.4 # CODER
 variant: xhigh
 permissions:
   - { action: "*", resource: "*", effect: deny }

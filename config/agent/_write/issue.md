@@ -1,8 +1,8 @@
 ---
 mode: all
 description: Writes grounded issues
-model: sewer-axonhub/claude-sonnet-5-5 # WRITER
-variant: medium
+model: sewer-axonhub/qwen4-35b-a3b # WRITER
+variant: high
 permissions:
   - { action: "*", resource: "*", effect: deny }
   - { action: external_directory, resource: "*", effect: ask }

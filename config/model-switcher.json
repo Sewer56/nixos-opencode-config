@@ -1,14 +1,14 @@
 {
   "$tierOrder": {"0": "EASY","1": "PLANNER","2": "CODER","3": "WRITER","4": "STYLE-REVIEW","5": "PERFORMANCE","6": "VERIFIER","7": "CORRECTNESS-REVIEW"},
   "normal": {
-    "EASY": {"model":"sewer-axonhub/claude-haiku-5-5","variant":"medium"},
-    "PLANNER": {"model":"sewer-axonhub/claude-opus-5-5","variant":"xhigh"},
-    "CODER": {"model":"sewer-axonhub/claude-opus-5-5","variant":"xhigh"},
-    "WRITER": {"model":"sewer-axonhub/claude-sonnet-5-5","variant":"medium"},
-    "STYLE-REVIEW": {"model":"sewer-axonhub/claude-sonnet-5-5","variant":"high"},
-    "PERFORMANCE": {"model":"sewer-axonhub/claude-opus-5-5","variant":"xhigh"},
-    "VERIFIER": {"model":"sewer-axonhub/claude-sonnet-5-5","variant":"high"},
-    "CORRECTNESS-REVIEW": {"model":"sewer-axonhub/claude-opus-5-5","variant":"high"}
+    "EASY": {"model":"sewer-axonhub/qwen4-35b-a3b","variant":"high"},
+    "PLANNER": {"model":"sewer-axonhub/glm-5.4","variant":"xhigh"},
+    "CODER": {"model":"sewer-axonhub/glm-5.4","variant":"xhigh"},
+    "WRITER": {"model":"sewer-axonhub/qwen4-35b-a3b","variant":"high"},
+    "STYLE-REVIEW": {"model":"sewer-axonhub/glm-5.4","variant":"high"},
+    "PERFORMANCE": {"model":"sewer-axonhub/glm-5.4","variant":"xhigh"},
+    "VERIFIER": {"model":"sewer-axonhub/glm-5.4","variant":"high"},
+    "CORRECTNESS-REVIEW": {"model":"sewer-axonhub/glm-5.4","variant":"high"}
   },
   "work": {
     "EASY": {"model":"sewer-axonhub-work/gpt-6.1-terra","variant":"low"},

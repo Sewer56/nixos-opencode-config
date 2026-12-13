@@ -1,7 +1,7 @@
 ---
 mode: subagent
 description: Verifies justified local review findings
-model: sewer-axonhub/claude-sonnet-5-5 # VERIFIER
+model: sewer-axonhub/glm-5.4 # VERIFIER
 variant: high
 permissions:
   - { action: "*", resource: "*", effect: deny }

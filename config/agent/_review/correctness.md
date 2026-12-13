@@ -1,7 +1,7 @@
 ---
 mode: subagent
 description: Reviews behavior, security and test adequacy
-model: sewer-axonhub/claude-opus-5-5 # CORRECTNESS-REVIEW
+model: sewer-axonhub/glm-5.4 # CORRECTNESS-REVIEW
 variant: high
 permissions:
   - { action: "*", resource: "*", effect: deny }

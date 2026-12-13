@@ -1,8 +1,8 @@
 ---
 mode: subagent
 description: Creates Keep a Changelog-style commits without pushing
-model: sewer-axonhub/claude-haiku-5-5 # EASY
-variant: medium
+model: sewer-axonhub/qwen4-35b-a3b # EASY
+variant: high
 permissions:
   - { action: "*", resource: "*", effect: deny }
   - { action: external_directory, resource: "*", effect: ask }

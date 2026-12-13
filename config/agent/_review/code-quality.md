@@ -1,7 +1,7 @@
 ---
 mode: subagent
 description: Reviews code structure, maintainability and test organization
-model: sewer-axonhub/claude-sonnet-5-5 # STYLE-REVIEW
+model: sewer-axonhub/glm-5.4 # STYLE-REVIEW
 variant: high
 permissions:
   - { action: "*", resource: "*", effect: deny }
