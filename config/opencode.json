@@ -281,6 +281,15 @@
               "reasoningEffort": "max"
             }
           }
+        },
+        "qwen4-35b-a3b": {
+          "name": "Qwen4 35B A3B NVFP4 (Basalt, 200K)",
+          "variants": {
+            "none": { "reasoningEffort": "none" },
+            "low": { "reasoningEffort": "low" },
+            "high": { "reasoningEffort": "high" },
+            "xhigh": { "reasoningEffort": "xhigh" }
+          }
         }
       }
     },
