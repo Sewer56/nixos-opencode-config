@@ -125,6 +125,34 @@
       default = opencode-model-switcher;
     };
 
+    # Native port of opencode.
+    # Tarball release until someone puts up a flake.
+    mkOpencodeNative = pkgs: let
+      version = "0.1.0-preview.6";
+      release = "cli-rs-v${version}";
+    in
+      pkgs.stdenv.mkDerivation {
+        pname = "opencode-native";
+        inherit version;
+        src = pkgs.fetchurl {
+          url = "https://github.com/anomalyco/opencode/releases/download/${release}/opencode-native-${version}-x86_64-unknown-linux-gnu.tar.gz";
+          hash = "sha256-NCU2wL7gr20gZbFUlMkoSStk8d3RZR8FpYpJ45C9SI4=";
+        };
+        sourceRoot = "opencode-native-${version}-x86_64-unknown-linux-gnu";
+        # Stripping breaks Bun's embedded server.
+        dontStrip = true;
+        installPhase = ''
+          runHook preInstall
+          mkdir -p $out/bin
+          cp opencode-native opencode opencode.version $out/bin/
+          runHook postInstall
+        '';
+        meta = {
+          description = "Rust TUI client for OpenCode (preview)";
+          mainProgram = "opencode-native";
+        };
+      };
+
     # ── Home-Manager module ────────────────────────────────────────────────
     # Consumed by the root NixOS flake.
     homeModule = {
@@ -137,7 +165,7 @@
       opencodeRepo = "${config.home.homeDirectory}/nixos/users/sewer/home-manager/programs/opencode";
       opencodeCommand = pkgs.runCommand "opencode" {} ''
         mkdir -p $out/bin
-        ln -s ${llm-agents.packages.${system}.opencode2}/bin/opencode2 $out/bin/opencode
+        ln -s ${mkOpencodeNative pkgs}/bin/opencode-native $out/bin/opencode
       '';
 
       # Local plugins import node_modules at runtime; missing deps fail
@@ -237,8 +265,8 @@
     packages = eachSystem (system: pkgs:
       (mkTools pkgs rust-llm-tidy)
       // {
-        # OpenCode 2 from the locked llm-agents input.
-        opencode2 = llm-agents.packages.${system}.opencode2;
+        # Rust native client preview (tarball release).
+        opencode-native = mkOpencodeNative pkgs;
       });
 
     # nix flake check
@@ -280,12 +308,6 @@
         type = "app";
         program = "${self.packages.${system}.rust-llm-tidy}/bin/rust-llm-tidy";
         meta.description = "Reorder and lint Rust source";
-      };
-
-      opencode2 = {
-        type = "app";
-        program = "${llm-agents.packages.${system}.opencode2}/bin/opencode2";
-        meta.description = "OpenCode 2";
       };
 
       default = opencode-model-switcher;
