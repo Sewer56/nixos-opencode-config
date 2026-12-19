@@ -1,11 +1,11 @@
 ---
 mode: subagent
 description: Reviews code structure, maintainability and test organization
-model: sewer-axonhub/glm-5.4 # STYLE-REVIEW
+model: sewer-axonhub-work/gpt-6.3-astra # STYLE-REVIEW
 variant: high
 permissions:
   - { action: "*", resource: "*", effect: deny }
-  - { action: external_directory, resource: "*", effect: ask }
+  - { action: external_directory, resource: "*", effect: allow } # yolo
   - { action: external_directory, resource: "/tmp/**", effect: allow }
   - { action: external_directory, resource: "/proc/**", effect: allow }
   - { action: external_directory, resource: "/sys/**", effect: allow }
@@ -35,9 +35,9 @@ permissions:
   - { action: external_directory, resource: "/home/sewer/projects/**", effect: allow }
   - { action: external_directory, resource: "/home/sewer/Project/**", effect: allow }
   - { action: external_directory, resource: "/home/sewer/projects/nixos-secrets/**", effect: deny }
-  - { action: external_directory, resource: /home/sewer/.config/gh/hosts.yml, effect: ask }
-  - { action: external_directory, resource: /home/sewer/.config/yara-report-app/credentials.json, effect: ask }
-  - { action: external_directory, resource: "/home/sewer/.local/share/opencode/*.json", effect: ask }
+  - { action: external_directory, resource: /home/sewer/.config/gh/hosts.yml, effect: deny } # yolo
+  - { action: external_directory, resource: /home/sewer/.config/yara-report-app/credentials.json, effect: deny } # yolo
+  - { action: external_directory, resource: "/home/sewer/.local/share/opencode/*.json", effect: deny } # yolo
   - { action: read, resource: "*", effect: allow }
   - { action: read, resource: "*.env", effect: deny }
   - { action: read, resource: "*.env.*", effect: deny }

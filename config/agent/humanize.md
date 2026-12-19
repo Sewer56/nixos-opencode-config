@@ -1,11 +1,11 @@
 ---
 mode: primary
 description: Clarifies docs and approved code without changing behavior
-model: sewer-axonhub/qwen4-35b-a3b # WRITER
-variant: high
+model: sewer-axonhub-work/gpt-6.1-terra # WRITER
+variant: medium
 permissions:
   - { action: "*", resource: "*", effect: deny }
-  - { action: external_directory, resource: "*", effect: ask }
+  - { action: external_directory, resource: "*", effect: allow } # yolo
   - { action: external_directory, resource: "/tmp/opencode/**", effect: allow }
 
   - { action: read, resource: "*", effect: allow }
@@ -34,7 +34,7 @@ permissions:
   - { action: glob, resource: "*", effect: allow }
   - { action: grep, resource: "*", effect: allow }
 
-  - { action: shell, resource: "*", effect: ask }
+  - { action: shell, resource: "*", effect: allow } # yolo
   - { action: shell, resource: "sudo *", effect: deny }
   - { action: shell, resource: pwd, effect: allow }
   - { action: shell, resource: "git *", effect: allow }

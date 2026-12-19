@@ -50,9 +50,9 @@
     { "action": "external_directory", "resource": "/home/sewer/projects/**", "effect": "allow" },
     { "action": "external_directory", "resource": "/home/sewer/Project/**", "effect": "allow" },
     { "action": "external_directory", "resource": "/home/sewer/projects/nixos-secrets/**", "effect": "deny" },
-    { "action": "external_directory", "resource": "/home/sewer/.config/gh/hosts.yml", "effect": "ask" },
-    { "action": "external_directory", "resource": "/home/sewer/.config/yara-report-app/credentials.json", "effect": "ask" },
-    { "action": "external_directory", "resource": "/home/sewer/.local/share/opencode/*.json", "effect": "ask" }
+    { "action": "external_directory", "resource": "/home/sewer/.config/gh/hosts.yml", "effect": "deny" }, // yolo
+    { "action": "external_directory", "resource": "/home/sewer/.config/yara-report-app/credentials.json", "effect": "deny" }, // yolo
+    { "action": "external_directory", "resource": "/home/sewer/.local/share/opencode/*.json", "effect": "deny" } // yolo
   ],
   "agents": {
     "plan": {

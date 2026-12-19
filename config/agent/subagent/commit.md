@@ -1,11 +1,11 @@
 ---
 mode: subagent
 description: Creates Keep a Changelog-style commits without pushing
-model: sewer-axonhub/qwen4-35b-a3b # EASY
-variant: high
+model: sewer-axonhub-work/gpt-6.1-terra # EASY
+variant: low
 permissions:
   - { action: "*", resource: "*", effect: deny }
-  - { action: external_directory, resource: "*", effect: ask }
+  - { action: external_directory, resource: "*", effect: allow } # yolo
   - { action: external_directory, resource: "/tmp/**", effect: allow }
   - { action: external_directory, resource: "/proc/**", effect: allow }
   - { action: external_directory, resource: "/sys/**", effect: allow }
@@ -35,9 +35,9 @@ permissions:
   - { action: external_directory, resource: "/home/sewer/projects/**", effect: allow }
   - { action: external_directory, resource: "/home/sewer/Project/**", effect: allow }
   - { action: external_directory, resource: "/home/sewer/projects/nixos-secrets/**", effect: deny }
-  - { action: external_directory, resource: /home/sewer/.config/gh/hosts.yml, effect: ask }
-  - { action: external_directory, resource: /home/sewer/.config/yara-report-app/credentials.json, effect: ask }
-  - { action: external_directory, resource: "/home/sewer/.local/share/opencode/*.json", effect: ask }
+  - { action: external_directory, resource: /home/sewer/.config/gh/hosts.yml, effect: deny } # yolo
+  - { action: external_directory, resource: /home/sewer/.config/yara-report-app/credentials.json, effect: deny } # yolo
+  - { action: external_directory, resource: "/home/sewer/.local/share/opencode/*.json", effect: deny } # yolo
   - { action: read, resource: "*", effect: allow }
   - { action: read, resource: "*.env", effect: deny }
   - { action: read, resource: "*.env.*", effect: deny }
@@ -46,10 +46,10 @@ permissions:
   - { action: grep, resource: "*", effect: allow }
   - { action: shell, resource: "*", effect: allow }
   - { action: shell, resource: "sudo *", effect: deny }
-  - { action: shell, resource: "git push *", effect: ask }
-  - { action: shell, resource: "git reset --hard *", effect: ask }
-  - { action: shell, resource: "git clean *", effect: ask }
-  - { action: shell, resource: "git commit --no-verify *", effect: ask }
+  - { action: shell, resource: "git push *", effect: deny } # yolo
+  - { action: shell, resource: "git reset --hard *", effect: deny } # yolo
+  - { action: shell, resource: "git clean *", effect: deny } # yolo
+  - { action: shell, resource: "git commit --no-verify *", effect: deny } # yolo
 ---
 
 Create clear, human-readable commits for completed work. Commit eligible changes immediately without pausing for user confirmation; the only non-commit outcomes are the `NEEDS_INPUT`, `NO_CHANGE`, and `FAIL` safety stops below.

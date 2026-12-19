@@ -1,11 +1,11 @@
 ---
 mode: all
 description: General-purpose coding agent
-model: sewer-axonhub/glm-5.4 # PLANNER
-variant: xhigh
+model: sewer-axonhub-work/gpt-6.3-astra # PLANNER
+variant: high
 permissions:
   - { action: "*", resource: "*", effect: deny }
-  - { action: external_directory, resource: "*", effect: ask }
+  - { action: external_directory, resource: "*", effect: allow } # yolo
   - { action: external_directory, resource: "/tmp/**", effect: allow }
   - { action: external_directory, resource: "/proc/**", effect: allow }
   - { action: external_directory, resource: "/sys/**", effect: allow }
@@ -35,9 +35,9 @@ permissions:
   - { action: external_directory, resource: "/home/sewer/projects/**", effect: allow }
   - { action: external_directory, resource: "/home/sewer/Project/**", effect: allow }
   - { action: external_directory, resource: "/home/sewer/projects/nixos-secrets/**", effect: deny }
-  - { action: external_directory, resource: /home/sewer/.config/gh/hosts.yml, effect: ask }
-  - { action: external_directory, resource: /home/sewer/.config/yara-report-app/credentials.json, effect: ask }
-  - { action: external_directory, resource: "/home/sewer/.local/share/opencode/*.json", effect: ask }
+  - { action: external_directory, resource: /home/sewer/.config/gh/hosts.yml, effect: deny } # yolo
+  - { action: external_directory, resource: /home/sewer/.config/yara-report-app/credentials.json, effect: deny } # yolo
+  - { action: external_directory, resource: "/home/sewer/.local/share/opencode/*.json", effect: deny } # yolo
   - { action: read, resource: "*", effect: allow }
   - { action: read, resource: "*.env", effect: deny }
   - { action: read, resource: "*.env.*", effect: deny }
@@ -46,9 +46,9 @@ permissions:
   - { action: edit, resource: "*.env", effect: deny }
   - { action: edit, resource: "*.env.*", effect: deny }
   - { action: edit, resource: "*.env.example", effect: allow }
-  - { action: edit, resource: "*PROMPT-*.md", effect: ask }
-  - { action: edit, resource: "artifact/**", effect: ask }
-  - { action: edit, resource: "artifacts/**", effect: ask }
+  - { action: edit, resource: "*PROMPT-*.md", effect: allow } # yolo
+  - { action: edit, resource: "artifact/**", effect: allow } # yolo
+  - { action: edit, resource: "artifacts/**", effect: allow } # yolo
   - { action: edit, resource: "artifact/CODE-*.handoff.md", effect: allow }
   - { action: edit, resource: "artifact/review/CODE-*/*.validation.md", effect: allow }
   - { action: edit, resource: .git, effect: deny }
@@ -59,10 +59,10 @@ permissions:
   - { action: shell, resource: "*", effect: allow }
   - { action: shell, resource: "sudo *", effect: deny }
   - { action: shell, resource: "git *", effect: allow }
-  - { action: shell, resource: "git push *", effect: ask }
-  - { action: shell, resource: "git reset --hard *", effect: ask }
-  - { action: shell, resource: "git clean *", effect: ask }
-  - { action: shell, resource: "git commit --no-verify *", effect: ask }
+  - { action: shell, resource: "git push *", effect: deny } # yolo
+  - { action: shell, resource: "git reset --hard *", effect: deny } # yolo
+  - { action: shell, resource: "git clean *", effect: deny } # yolo
+  - { action: shell, resource: "git commit --no-verify *", effect: deny } # yolo
   - { action: subagent, resource: "*", effect: deny }
   - { action: subagent, resource: subagent/coder, effect: allow }
   - { action: subagent, resource: subagent/web-search, effect: allow }

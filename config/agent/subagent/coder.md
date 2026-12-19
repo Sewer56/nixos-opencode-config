@@ -1,11 +1,11 @@
 ---
 mode: subagent
 description: Code implementation worker
-model: sewer-axonhub/glm-5.4 # CODER
-variant: xhigh
+model: sewer-axonhub-work/gpt-6.3-astra # CODER
+variant: high
 permissions:
   - { action: "*", resource: "*", effect: deny }
-  - { action: external_directory, resource: "*", effect: ask }
+  - { action: external_directory, resource: "*", effect: allow } # yolo
   - { action: external_directory, resource: /home/sewer/opencode/config/scripts/rust-llm-tidy-gate.sh, effect: allow }
   - { action: external_directory, resource: /home/sewer/nixos/users/sewer/home-manager/programs/opencode/config/scripts/rust-llm-tidy-gate.sh, effect: allow }
   - { action: read, resource: "*", effect: allow }
@@ -23,10 +23,10 @@ permissions:
   - { action: shell, resource: "*", effect: allow }
   - { action: shell, resource: "sudo *", effect: deny }
   - { action: shell, resource: "git *", effect: allow }
-  - { action: shell, resource: "git push *", effect: ask }
-  - { action: shell, resource: "git reset --hard *", effect: ask }
-  - { action: shell, resource: "git clean *", effect: ask }
-  - { action: shell, resource: "git commit --no-verify *", effect: ask }
+  - { action: shell, resource: "git push *", effect: deny } # yolo
+  - { action: shell, resource: "git reset --hard *", effect: deny } # yolo
+  - { action: shell, resource: "git clean *", effect: deny } # yolo
+  - { action: shell, resource: "git commit --no-verify *", effect: deny } # yolo
   - { action: shell, resource: "*.env*", effect: deny }
   - { action: grep, resource: "*", effect: allow }
   - { action: glob, resource: "*", effect: allow }
