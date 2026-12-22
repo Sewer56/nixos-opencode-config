@@ -179,13 +179,19 @@ Skip private-helper rustdoc when names and code explain it.
 Use short, plain comments for steps and non-obvious logic.
 Above code: one blank line before the comment block, none after.
 
-Keep comments verbatim with their code, correcting only stale details.
+Keep existing comments verbatim with their code.
+Correct only stale details.
 Remove a comment only when none of it applies.
+Never rewrite accurate comments just for style.
+
+<example name="preserve-comments">
+Keep: `// Load agents from the "agents" directory.`
+Don't rewrite as: `// Load one trusted agent definition.`
+</example>
 
 ## Use human wording
 
-Write like a person explaining to a colleague.
-Preserve clear author voice; do not invent a persona.
+Write like one developer talking to another.
 
 Use "we" naturally in walkthroughs, not as a compulsory subject.
 
@@ -227,11 +233,11 @@ After:
 ```
 </example>
 
-Use ordinary words for ordinary things, with concrete verbs and exact meaning.
-Explain unfamiliar terms the task needs, respecting agreed reader knowledge.
+Use everyday words and name the action.
+Keep code and API names exact.
+Explain unfamiliar terms when needed.
 
-Do not explain simple assignments or error recording; omit the comment or
-name the action briefly, without a failure-mechanism narrative.
+Don't add comments that just repeat assignments or describe calls to log errors.
 
 Expand unfamiliar acronyms on first use as `Expanded Name (ACRONYM)`.
 Exempt known terms, identifiers, paths, headings and non-instructional text.
