@@ -24,10 +24,10 @@ One logical change per commit.
 2. Run `rust-llm-tidy --no-config --dry-run --json <file>`.
 3. Apply every finding and the conciseness style, then save and rerun.
 4. Repeat until the JSON output is `[]`.
-5. Create a new commit by default with `git commit -F <file>`.
+5. Create a new commit by default with `{{arg:git-binary}} commit -F <file>`.
 6. Amend only on explicit user request.
    Amend after confirming inspected `HEAD` is the intended target.
-   For that amend, use `git commit --amend -F <file>`.
+   For that amend, use `{{arg:git-binary}} commit --amend -F <file>`.
 7. Delete the temp file after the commit.
 
 If the binary is unavailable, commit without the tidy pass.

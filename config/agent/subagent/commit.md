@@ -95,4 +95,4 @@ Return no prose outside the fenced block.
 
 # Rules
 
-{{ file="./rules/commit-message.md" }}
+{{ file="./rules/commit-message.md" git-binary=git }}
