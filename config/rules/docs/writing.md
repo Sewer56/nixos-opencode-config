@@ -31,7 +31,7 @@ Use short bullets, examples and links instead of dense setup paragraphs.
 Use supported callouts selectively, with the takeaway as the title.
 Keep necessary warning explanations with the warning.
 
-Put example-specific guidance in code comments without repeating it in text.
+Keep example steps and guidance in code comments only.
 Use two trailing spaces `  ` for Markdown line breaks.
 
 ## Keep API docs focused
@@ -176,13 +176,21 @@ Omit progress notes.
 Explain internals only for maintainer tasks or correct use.
 
 Skip private-helper rustdoc when names and code explain it.
-Use short, plain comments for steps and non-obvious logic.
-Above code: one blank line before the comment block, none after.
 
-Keep existing comments verbatim with their code.
-Correct only stale details.
-Remove a comment only when none of it applies.
-Never rewrite accurate comments just for style.
+## Code comments
+
+Use one short, verb-first line above each logical step.
+Normally number steps only in multi-step examples.
+
+Leave one blank line before comment blocks, none after.
+Reserve ordering words for subtle dependencies.
+
+Don't narrate trivial functions, assignments or error logging.
+Explain tricky logic briefly unless showing invariants or worked inputs.
+
+Keep comments verbatim with their code.
+Fix only stale details.
+Remove only wholly obsolete comments.
 
 <example name="preserve-comments">
 Keep: `// Load agents from the "agents" directory.`
@@ -237,8 +245,6 @@ Use everyday words and name the action.
 Keep code and API names exact.
 Explain unfamiliar terms when needed.
 
-Don't add comments that just repeat assignments or describe calls to log errors.
-
 Expand unfamiliar acronyms on first use as `Expanded Name (ACRONYM)`.
 Exempt known terms, identifiers, paths, headings and non-instructional text.
 Use one term for each thing.
@@ -285,11 +291,11 @@ Keep useful ones despite length.
 /// ```rust
 /// use std::sync::mpsc;
 ///
-/// // Send a message.
+/// // 1. Send a message
 /// let (sender, receiver) = mpsc::channel();
 /// sender.send("ready")?;
 ///
-/// // Read it back.
+/// // 2. Read it back
 /// assert_eq!(receiver.recv()?, "ready");
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
@@ -302,9 +308,7 @@ Keep useful ones despite length.
 
 For APIs, add one short usage example only when callers must combine operations.
 Prefer usage over machinery; use verified APIs and hermetic fixtures.
-Use short comments to group example steps when that helps readers follow them.
 
-Let the example show the sequence; do not repeat it in text.
 Keep type introductions to purpose; put useful shared rules in brief Remarks.
 
 <example name="test-phases">
@@ -329,13 +333,6 @@ Leave other lines unmarked.
 Mark that input, including parameterized case inputs, then each line that
 processes it, up to its assertion.
 Do not replace the marker with a paragraph about expected failure.
-
-Group related operations with blank lines.
-Open each group with a one-line comment naming its action.
-Use longer comments only for invariants or worked inputs.
-Leave simple bodies alone when their names explain them.
-
-Use ordering words for non-obvious dependencies, not simple two-step bodies.
 
 <example name="markdown-transformation">
 ```markdown
